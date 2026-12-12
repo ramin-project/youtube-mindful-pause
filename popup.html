@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مکث یوتیوب</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1>مکث یوتیوب</h1>
+      <p class="sub">قبل از تماشا، یک لحظه فکر کن</p>
+    </div>
+  </header>
+
+  <main>
+    <label class="row" for="pauseSeconds">
+      <span class="label">مدت مکث (ثانیه)<small>بین ۵ تا ۳۰۰</small></span>
+      <input type="number" id="pauseSeconds" min="5" max="300" step="1" inputmode="numeric">
+    </label>
+
+    <label class="row toggle" for="pauseOnSameTabNav">
+      <span class="label">مکث روی ویدیوی جدید در همان تب<small>با کلیک روی ویدیوی دیگر در همان تب هم مکث کن</small></span>
+      <input type="checkbox" id="pauseOnSameTabNav"><span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="row toggle" for="pauseOnShortsSwitch">
+      <span class="label">مکث روی هر Shorts بعدی و قبلی<small>با رفتن به Shorts بعدی یا قبلی (دکمه، کلید جهت یا اسکرول) دوباره مکث کن</small></span>
+      <input type="checkbox" id="pauseOnShortsSwitch" checked><span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="row toggle" for="hideHomeAndShorts">
+      <span class="label">مخفی کردن صفحه اصلی و Shorts<small>فید صفحه اول، قفسه‌ها و لینک Shorts پنهان می‌شوند</small></span>
+      <input type="checkbox" id="hideHomeAndShorts"><span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="row" for="watchReminderMinutes">
+      <span class="label">یادآور زمان تماشا (دقیقه)<small>بعد از این مدت تماشا، دوباره مکث نشان داده می‌شود</small></span>
+      <select id="watchReminderMinutes">
+        <option value="0">خاموش</option>
+        <option value="10">۱۰ دقیقه</option>
+        <option value="15">۱۵ دقیقه</option>
+        <option value="20">۲۰ دقیقه</option>
+        <option value="30">۳۰ دقیقه</option>
+      </select>
+    </label>
+  </main>
+
+  <section class="stats" aria-label="آمار تماشا">
+    <div class="stats-head">
+      <h2>آمار تماشای یوتیوب</h2>
+      <button type="button" class="reset" id="resetStats" title="پاک کردن همه آمار">پاک کردن آمار</button>
+    </div>
+
+    <div class="today-card">
+      <div class="today-label">امروز</div>
+      <div class="today-time" id="todayTime">۰ دقیقه</div>
+      <div class="chips">
+        <div class="chip"><b id="closedToday">۰</b><span>بستن تب (مقاومت موفق)</span></div>
+        <div class="chip"><b id="enteredToday">۰</b><span>دفعات ورود به یوتیوب</span></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-head">
+        <span class="week-title">۷ روز گذشته</span>
+        <span class="week-sum" id="weekSum">مجموع: ۰ دقیقه</span>
+      </div>
+      <div class="chart" id="chart" role="img" aria-label="نمودار زمان یوتیوب در ۷ روز گذشته"></div>
+      <div class="week-avg" id="weekAvg">میانگین روزانه: ۰ دقیقه</div>
+    </div>
+
+    <div class="total-row">
+      <span>کل زمان ثبت‌شده</span>
+      <b id="totalTime">۰ دقیقه</b>
+    </div>
+
+    <div class="confirm" id="confirmReset" hidden>
+      <span>همه آمار پاک شود؟ این کار برگشت‌پذیر نیست.</span>
+      <div class="confirm-btns">
+        <button type="button" id="confirmYes" class="danger">بله، پاک کن</button>
+        <button type="button" id="confirmNo">انصراف</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="saved" id="saved" aria-live="polite"></p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
